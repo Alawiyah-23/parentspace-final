@@ -187,8 +187,7 @@ body.lock{overflow:hidden}
 
     <!-- KOLOM 2: Tengah (About Us) -->
     <div style="flex: 1; text-align: left;">
-      <b style="font-size: 1rem; display: block; margin-bottom: 8px;">About Us</b>
-      <span style="font-size: 0.9rem; line-height: 1.6; opacity: 0.8; display: block;">
+<a href="#" id="tk2" style="font-size:1rem;font-weight:700;display:block;margin-bottom:8px;color:var(--brand)">Tentang Kami →</a>      <span style="font-size: 0.9rem; line-height: 1.6; opacity: 0.8; display: block;">
         Alawiyah Mutmainnah<br>
         Fathiya Hanin Zahrani Qolbi<br>
         Nova Ayu Elysia<br>
@@ -273,6 +272,7 @@ md.addEventListener("click",function(e){if(e.target===md)setH("")});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")setH("")});
 function dariHash(){var m=location.hash.match(/^#penulis-(\d+)$/);if(m&&tim[+m[1]]){bukaTK();lihat(+m[1])}else if(location.hash==="#tentang"){bukaTK()}}
 dariHash();
+document.getElementById("tk2").addEventListener("click",function(e){e.preventDefault();document.getElementById("tk").click()});
 document.addEventListener("click",function(e){
  var a=e.target.closest&&e.target.closest("a[href]");
  try{
