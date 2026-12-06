@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ParentSpace — Ruang Bertumbuh Bersama Keluarga</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fffaf3;--card:#fff;--ink:#2b2a33;--mute:#6b6875;--line:#eadfce;--brand:#e8663d;--brand2:#2f7d6d;
+--c1:#e8f1ff;--c2:#e5f5ee;--c3:#fff0e0;--c4:#ffe8ee;--c5:#f1ebff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1a20;--card:#25242c;--ink:#f3eee6;--mute:#a6a2b0;--line:#38363f;--c1:#232b3d;--c2:#1f3330;--c3:#3a2e22;--c4:#3b2530;--c5:#2d2840}}
+:root[data-theme="dark"]{--bg:#1b1a20;--card:#25242c;--ink:#f3eee6;--mute:#a6a2b0;--line:#38363f;--c1:#232b3d;--c2:#1f3330;--c3:#3a2e22;--c4:#3b2530;--c5:#2d2840}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Fraunces',Georgia,serif;line-height:1.2;margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-size:1.5rem;font-weight:700}.logo span{color:var(--brand)}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:8px 14px;border-radius:99px;font-weight:500;font-size:.92rem;white-space:nowrap;color:var(--mute)}
+nav a:hover{background:var(--c3);color:var(--ink)}
+.hero{padding:56px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.kicker{display:inline-block;background:var(--c3);color:var(--brand);font-weight:700;font-size:.8rem;padding:5px 12px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,4.6vw,3.4rem);margin:16px 0}
+.hero h1 em{color:var(--brand);font-style:normal}
+.hero p{color:var(--mute);font-size:1.1rem;max-width:520px}
+.btn{display:inline-block;background:var(--brand);color:#fff;font-weight:700;padding:13px 24px;border-radius:99px;margin-top:10px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.feat{background:linear-gradient(135deg,#f6a65f,#e8663d);border-radius:28px;padding:32px;color:#fff;min-height:320px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.feat:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,0) 65%),var(--img) center/cover;opacity:.5;z-index:0;transition:.5s}
+.feat a{color:#fff;display:block}
+.dots{display:flex;gap:8px;margin-top:16px}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer;transition:.3s}
+.dots button.on{width:26px;background:#fff}.feat>*{position:relative;z-index:1}
+.feat small{opacity:.9;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.feat h2{font-size:1.6rem;margin:8px 0}
+.rubrik{padding:20px 0 10px}
+.rubrik h2,.sec h2{font-size:1.7rem}
+.sub{color:var(--mute);margin:6px 0 22px}
+.rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.rc{border-radius:20px;padding:22px 16px;text-align:center;transition:.2s;border:1px solid transparent}
+.rc:hover{transform:translateY(-4px);border-color:var(--line)}
+.rc b{display:block;font-family:'Fraunces',Georgia,serif;font-size:1.05rem;margin-top:8px}
+.rc i{font-style:normal;font-size:2rem}
+.rc small{color:var(--mute);display:block;line-height:1.4;margin-top:4px}
+.sec{padding:44px 0 10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.post:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.thumb{height:140px;display:grid;place-items:center;font-size:3.4rem}
+.pb{padding:18px 20px 22px}
+.tag{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--brand2)}
+.post h3{font-size:1.15rem;margin:6px 0 8px}
+.post p{margin:0;color:var(--mute);font-size:.93rem}
+.meta{margin-top:12px;font-size:.8rem;color:var(--mute)}
+.story{margin-top:50px;background:var(--c5);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:center}
+.story q{font-family:'Fraunces',Georgia,serif;font-size:1.35rem;line-height:1.5;quotes:none;display:block}
+.story .who{margin-top:14px;color:var(--mute);font-size:.92rem}
+.news{margin:50px 0;background:var(--brand2);color:#fff;border-radius:28px;padding:40px;text-align:center}
+.news p{opacity:.9;max-width:500px;margin:10px auto 20px}
+.news form,.news .row{display:flex;gap:10px;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.news input{flex:1;min-width:200px;padding:13px 18px;border-radius:99px;border:0;font:inherit}
+.news .btn{margin:0;background:var(--ink);color:#fff}
+#ok{margin-top:12px;font-weight:700;min-height:1.5em}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.story{grid-template-columns:1fr}.rgrid{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.story,.news{padding:28px 22px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.rgrid .rc:last-child{grid-column:span 2}.bar{height:auto;flex-direction:column;padding:10px 0;gap:6px}nav{max-width:100%}}
+.search{display:flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 20px;margin:0 0 20px;max-width:420px}
+.search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:11px 0;outline:0;width:100%}
+.empty{grid-column:1/-1;color:var(--mute);padding:20px 0}
+.about{padding:44px 0 10px}
+.about h2{font-size:1.7rem}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 14px;text-align:center;transition:.2s}
+.member:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.4rem}
+.member b{display:block;font-size:.95rem;line-height:1.3}
+.member small{color:var(--mute)}
+@media(max-width:860px){.team{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.team .member:last-child{grid-column:span 2}}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 10px;text-align:center}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 10px;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:1.25rem}
+.member b{display:block;font-size:.9rem;line-height:1.3}
+.member small{color:var(--mute)}
+.modal{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.modal.open{opacity:1;visibility:visible}
+.sheet{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:28px;max-width:900px;width:100%;max-height:88vh;overflow:auto;padding:34px;transform:translateY(40px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal.open .sheet{transform:none}
+.x{float:right;border:0;background:var(--c3);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.sheet h2{font-size:1.9rem}
+.modal .member{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s}
+.modal.open .member{opacity:1;transform:none}
+.modal.open .member:nth-child(1){transition-delay:.15s}
+.modal.open .member:nth-child(2){transition-delay:.22s}
+.modal.open .member:nth-child(3){transition-delay:.29s}
+.modal.open .member:nth-child(4){transition-delay:.36s}
+.modal.open .member:nth-child(5){transition-delay:.43s}
+body.lock{overflow:hidden}
+@media(max-width:860px){.team{grid-template-columns:repeat(2,1fr)}.sheet{padding:24px}}
+@media(max-width:560px){.team .member:last-child{grid-column:span 2}}
+[hidden]{display:none!important}
+.member{font:inherit;color:inherit;cursor:pointer;width:100%}
+.member:hover{border-color:var(--brand)}
+.av.big{width:96px;height:96px;font-size:1.8rem;margin:0}
+.prof{display:flex;gap:20px;align-items:center;margin:14px 0 22px}
+.prof h3{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;margin:0}
+.prof p{margin:8px 0 0;color:var(--mute)}
+.bk{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem;margin-top:14px}
+#detail h4{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;margin:0 0 10px}
+.karya{display:grid;gap:10px}
+.karya a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;transition:.2s}
+.karya a:hover{border-color:var(--brand);transform:translateX(4px)}
+.karya i{font-style:normal;color:var(--brand)}
+@media(max-width:560px){.prof{flex-direction:column;text-align:center}}
+.av{position:relative;overflow:hidden}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#">Parent<span>Space</span></a>
+<nav>
+<a href="#rubrik" data-f="Pendidikan">Pendidikan</a><a href="#rubrik" data-f="Keuangan">Keuangan</a><a href="#story" data-f="Parent Story">Parent Story</a><a href="#rubrik" data-f="Kesehatan">Kesehatan</a><a href="#rubrik" data-f="Parenting">Parenting</a><a href="#" id="tk">Tentang Kami</a>
+</nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+<div>
+<span class="kicker">Media Keluarga Indonesia</span>
+<h1>Ruang <em>bertumbuh</em> bersama untuk setiap orang tua.</h1>
+<p>Cerita, panduan, dan solusi nyata seputar anak, rumah tangga, dan kehidupan orang tua. Karena menjadi orang tua tidak harus dijalani sendirian.</p>
+<a class="btn" href="#terbaru">Mulai Membaca</a>
+</div>
+<div class="feat" id="feat">
+<a id="fl" href="artikel-1.html"><small id="fs"></small><h2 id="ft"></h2><span id="fm"></span></a>
+<div class="dots" id="dots"></div>
+</section>
+
+<section class="rubrik" id="rubrik">
+<h2>Jelajahi Rubrik</h2><p class="sub">Lima topik yang paling dekat dengan keseharian keluarga.</p>
+<div class="rgrid">
+<!-- Baris 94 --> <a class="rc" style="background: var(--c1);" href="#terbaru" data-f="Pendidikan"><b>Pendidikan</b><small>Sekolah, belajar, dan tumbuh kembang</small></a>
+<!-- Baris 95 --> <a class="rc" style="background: var(--c2);" href="#terbaru" data-f="Keuangan"><b>Keuangan</b><small>Anggaran, tabungan, dana pendidikan</small></a>
+<!-- Baris 96 --> <a class="rc" style="background: var(--c3);" href="#terbaru" data-f="Parent Story"><b>Parent Story</b><small>Kisah nyata dari sesama orang tua</small></a>
+<!-- Baris 97 --> <a class="rc" style="background: var(--c4);" href="#terbaru" data-f="Kesehatan"><b>Kesehatan</b><small>Fisik dan mental, anak dan orang tua</small></a>
+<!-- Baris 98 --> <a class="rc" style="background: var(--c5);" href="#terbaru" data-f="Parenting"><b>Parenting</b><small>Pola asuh dan hubungan keluarga</small></a>
+</div></section>
+
+<section class="sec" id="terbaru">
+<h2>Artikel Terbaru</h2><p class="sub">Disaring berdasarkan rubrik pilihanmu.</p>
+<div class="tabs" id="tabs"></div>
+<div class="search"><input id="q" type="search" placeholder="Cari artikel, misalnya: gadget, dana darurat" aria-label="Cari artikel"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="story" id="story">
+<div><span class="kicker">Parent Story</span><h2 style="font-size:1.8rem;margin-top:14px">Setiap keluarga punya cerita.</h2><p class="sub">Ruang berbagi pengalaman jujur, tanpa menghakimi.</p><a class="btn" href="#newsletter">Kirim Ceritamu</a></div>
+<div><q>“Di balik lelahnya orang tua, ada cinta yang terus bekerja dalam diam.”</q><div class="who">— M Fauzan Al Ghifari, dari artikel “Di Balik Lelahnya Orang Tua, Ada Cinta yang Tak Pernah Meminta Balasan”</div></div>
+</section>
+
+<section class="news" id="newsletter">
+<h2>Surat Mingguan ParentSpace</h2>
+<p>Tips praktis dan cerita pilihan, dikirim setiap Minggu pagi. Gratis, tanpa spam.</p>
+<div class="row"><input id="em" type="email" placeholder="Alamat email kamu" aria-label="Email"><button class="btn" id="sub">Berlangganan</button></div>
+<div id="ok"></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; width: 100%;">
+    
+    <!-- KOLOM 1: Kiri (Logo dan Tagline) -->
+    <div style="flex: 1;">
+      <b><a class="logo" style="font-size:1.1rem">ParentSpace</a></b>
+      <br>
+      <span style="font-size: 0.9rem; opacity: 0.8;">Tumbuh bersama, satu keluarga sekali waktu.</span>
+      <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.6;">© 2026 ParentSpace</p>
+    </div>
+
+    <!-- KOLOM 2: Tengah (About Us) -->
+    <div style="flex: 1; text-align: left;">
+      <b style="font-size: 1rem; display: block; margin-bottom: 8px;">About Us</b>
+      <span style="font-size: 0.9rem; line-height: 1.6; opacity: 0.8; display: block;">
+        Alawiyah Mutmainnah<br>
+        Fathiya Hanin Zahrani Qolbi<br>
+        Nova Ayu Elysia<br>
+        Azmi Karima Salsabilla<br>
+        M Fauzan Al Ghifari
+      </span>
+    </div>
+
+    <!-- KOLOM 3: Kanan (Daftar Kategori) -->
+    <div style="flex: 1; text-align: left; font-size: 0.9rem; line-height: 1.6; opacity: 0.8;">
+      Pendidikan · Keuangan · Parent Story<br>
+      Kesehatan · Parenting
+    </div>
+
+  </div>
+</footer>
+<div class="modal" id="modal" aria-hidden="true">
+<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mt">
+<button class="x" id="mx" aria-label="Tutup">✕</button>
+<span class="kicker">Tentang Kami</span>
+<h2 id="mt" style="margin:14px 0 6px">Tim Redaksi ParentSpace</h2>
+<p class="sub">Media online seputar kehidupan orang tua, rumah tangga, dan anak, dikelola oleh lima orang tim redaksi.</p>
+<div class="team" id="team"></div>
+<div id="detail" hidden></div>
+</div>
+</div>
+</div>
+
+<script>
+var slides=[
+{s:"Pilihan Editor · Parent Story",t:"Perjuangan Ibu di Pekalongan Setelah Anaknya Diduga Dirundung",m:"Baca 4 menit →",l:"artikel-21.html",i:"artikel-21.jpg"},
+{s:"Pilihan Editor · Kesehatan",t:"Gizi Anak Dimulai dari Rumah, Orang Tua Punya Peran Penting",m:"Baca 3 menit →",l:"artikel-22.html",i:"artikel-22.jpg"},
+{s:"Pilihan Editor · Keuangan",t:"Paylater Makin Dilirik, Literasi Keuangan Jadi Kebutuhan",m:"Baca 4 menit →",l:"artikel-23.html",i:"artikel-23.jpg"},
+{s:"Pilihan Editor · Parenting",t:"Sibling Rivalry: Cara Mengatasi Persaingan Antar Saudara",m:"Baca 3 menit →",l:"artikel-24.html",i:"artikel-24.jpg"},
+{s:"Pilihan Editor · Parenting",t:"Bocah 9 Tahun Bicara di COP31, Apa yang Bisa Dipelajari Orangtua?",m:"Baca 4 menit →",l:"artikel-25.html",i:"artikel-25.jpg"}
+];
+var fi=0,tm=null;
+function showSlide(n){
+ fi=(n+slides.length)%slides.length;var s=slides[fi];
+ document.getElementById("fs").textContent=s.s;
+ document.getElementById("ft").textContent=s.t;
+ document.getElementById("fm").textContent=s.m;
+ document.getElementById("fl").href=s.l;
+ document.getElementById("feat").style.setProperty("--img","url("+s.i+")");
+ var d=document.getElementById("dots").children;
+ for(var k=0;k<d.length;k++){d[k].className=k===fi?"on":""}
+}
+function startSlide(){clearInterval(tm);tm=setInterval(function(){showSlide(fi+1)},5000)}
+var dh="";slides.forEach(function(s,k){dh+='<button aria-label="Slide '+(k+1)+'" data-k="'+k+'"></button>'});
+document.getElementById("dots").innerHTML=dh;
+document.getElementById("dots").addEventListener("click",function(e){var k=e.target.getAttribute("data-k");if(k!==null){showSlide(+k);startSlide()}});
+showSlide(0);startSlide();
+var md=document.getElementById("modal");
+function bukaTK(e){if(e)e.preventDefault();md.classList.add("open");md.setAttribute("aria-hidden","false");document.body.classList.add("lock")}
+function tutupTK(){md.classList.remove("open");md.setAttribute("aria-hidden","true");document.body.classList.remove("lock")}
+document.getElementById("tk").addEventListener("click",bukaTK);
+document.getElementById("mx").addEventListener("click",tutupTK);
+md.addEventListener("click",function(e){if(e.target===md)tutupTK()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")tutupTK()});
+var tim=[
+{n:"Alawiyah Mutmainnah",i:"AM",c:"var(--c1)",p:"Tim Redaksi",b:"Content Writer, Web Developer & Editor",f:"foto-alawiyah.jpg",k:[["Dana Darurat Keluarga: Berapa yang Perlu Disiapkan Orang Tua?","artikel-7.html","Keuangan"],["Literasi Dini Bukan Calistung: Cerita Guru Muda PAUD di Tasikmalaya","artikel-8.html","Pendidikan"],["Anak Sakit, Berobat Pakai BPJS? Ini Alur dari Puskesmas sampai Rawat Inap","artikel-12.html","Kesehatan"],["Cuaca Musim Hujan, Orang Tua Diminta Waspadai Penyakit Anak","artikel-11.html","Kesehatan"],["Perjuangan Ibu di Pekalongan Setelah Anaknya Diduga Dirundung","artikel-21.html","Parent Story"]]},
+{n:"Fathiya Hanin Zahrani Qolbi",i:"FH",c:"var(--c2)",p:"Tim Redaksi",b:"Content Writer",f:"foto-fathiya.jpg",k:[["Anak Terlalu Lama Bermain Gadget, Apa Dampaknya bagi Kesehatan?","artikel-6.html","Kesehatan"],["Cut Sugar pada Anak: Seberapa Penting Batasi Gula Sejak Dini?","artikel-1.html","Kesehatan"],["Lari 5K Pertama Bersama Anak, dr. Tirta: Hari Kemenangan Terbesar","artikel-15.html","Parent Story"],["Benarkah Stimulasi 7 Sensori Bisa Cegah Speech Delay? Ini Kata Ahli","artikel-19.html","Parenting"],["Bocah 9 Tahun Bicara di COP31, Apa yang Bisa Dipelajari Orangtua?","artikel-25.html","Pendidikan"]]},
+{n:"Nova Ayu Elysia",i:"NA",c:"var(--c3)",p:"Tim Redaksi",b:"Content Writer",f:"foto-nova.jpg",k:[["Ketika Waktu Menjadi Kemewahan: Perjuangan Orang Tua di Tengah Kesibukan","artikel-2.html","Parenting"],["Konflik Keluarga Berujung Luka pada Balita di Bandung","artikel-3.html","Parent Story"],["KIP Kuliah Jadi Harapan Keluarga, Bantu Anak Melanjutkan Pendidikan ke Perguruan Tinggi","artikel-13.html","Pendidikan"],["Tarif Listrik November 2026 Tetap, Begini Cara Mengatur Pengeluaran Rumah Tangga","artikel-17.html","Keuangan"],["Gizi Anak Dimulai dari Rumah, Orang Tua Punya Peran Penting","artikel-22.html","Kesehatan"]]},
+{n:"Azmi Karima Salsabilla",i:"AK",c:"var(--c4)",p:"Tim Redaksi",b:"Content Writer",f:"foto-azmi.jpg",k:[["Gaji Cepat Habis? Begini Cara Keluarga Mengatur Keuangan","artikel-4.html","Keuangan"],["Anak Sulit Belajar di Rumah? Ini Cara Orang Tua Mendampinginya","artikel-5.html","Pendidikan"],["Puasa 2027: Persiapan Keluarga dan Anak Menyambut Ramadan","artikel-14.html","Parenting"],["Pajak Digital: Pahami Aturan dan Dampaknya terhadap Keuangan Keluarga","artikel-18.html","Keuangan"],["Sibling Rivalry: Cara Mengatasi Persaingan Antar Saudara","artikel-24.html","Parenting"]]},
+{n:"Muhammad Fauzan Al Ghifari",i:"MF",c:"var(--c5)",p:"Tim Redaksi",b:"Content Writer",f:"foto-fauzan.jpg",k:[["Perjuangan Orang Tua di Balik Kehidupan Keluarga","artikel-9.html","Parent Story"],["Ketika Orang Tua Menua, Apakah Kita Masih Punya Waktu untuk Mereka?","artikel-10.html","Parent Story"],["TKA 2026 di Kota Madiun Diikuti 4.617 Siswa, Sistem Terganggu","artikel-16.html","Pendidikan"],["Babysitter Bukan Pengganti Orang Tua dalam Mengasuh dan Membesarkan Anak","artikel-20.html","Parenting"],["Paylater Makin Dilirik, Literasi Keuangan Jadi Kebutuhan","artikel-23.html","Keuangan"]]}
+];
+var team=document.getElementById("team"),det=document.getElementById("detail");
+function av(m,big){return '<div class="av'+(big?' big':'')+'" style="background:'+m.c+'"><span>'+m.i+'</span>'+(m.f?'<img src="'+m.f+'" alt="" onerror="this.style.display=\'none\'">':'')+'</div>'}
+team.innerHTML=tim.map(function(m,k){return '<button class="member" data-k="'+k+'">'+av(m)+'<b>'+m.n+'</b><small>'+m.p+'</small></button>'}).join("");
+function semua(){det.hidden=true;team.hidden=false}
+function lihat(k){var m=tim[k];
+ det.innerHTML='<div class="prof">'+av(m,1)+'<div><h3>'+m.n+'</h3><small>'+m.p+'</small><p>'+m.b+'</p></div></div><h4>Karya Tulis</h4><div class="karya">'+(m.k.length?m.k.map(function(a){return '<a href="'+a[1]+'"><span>'+a[0]+'</span><i>'+a[2]+' →</i></a>'}).join(""):'<p class="sub">Belum ada karya yang ditampilkan.</p>')+'</div><button class="bk" id="bk">← Semua anggota</button>';
+ team.hidden=true;det.hidden=false;document.getElementById("bk").onclick=semua}
+team.addEventListener("click",function(e){var b=e.target.closest(".member");if(b)lihat(+b.getAttribute("data-k"))});
+document.getElementById("tk").addEventListener("click",semua);
+function setH(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
+document.getElementById("tk").addEventListener("click",function(){setH("tentang")});
+team.addEventListener("click",function(e){var b=e.target.closest(".member");if(b)setH("penulis-"+b.getAttribute("data-k"))});
+det.addEventListener("click",function(e){if(e.target.id==="bk")setH("tentang")});
+document.getElementById("mx").addEventListener("click",function(){setH("")});
+md.addEventListener("click",function(e){if(e.target===md)setH("")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setH("")});
+function dariHash(){var m=location.hash.match(/^#penulis-(\d+)$/);if(m&&tim[+m[1]]){bukaTK();lihat(+m[1])}else if(location.hash==="#tentang"){bukaTK()}}
+dariHash();
+document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest("a[href]");
+ try{
+  if(a&&a.closest(".karya")){sessionStorage.setItem("ps-back",location.hash)}
+  else if(a&&/^artikel-\d+\.html/.test(a.getAttribute("href"))){sessionStorage.removeItem("ps-back")}
+ }catch(x){}
+});
+var cats={"Pendidikan":["📚","var(--c1)"],"Keuangan":["💰","var(--c2)"],"Parent Story":["💬","var(--c5)"],"Kesehatan":["🩺","var(--c4)"],"Parenting":["🧸","var(--c3)"]};
+var posts=[
+["Pendidikan","Literasi Dini Bukan Calistung: Cerita Guru Muda PAUD di Tasikmalaya","Kisah guru PAUD muda soal motorik, belajar sambil bermain, dan cara menenangkan orang tua yang cemas soal calistung.","5 mnt","artikel-8.html","artikel-8.jpg"],
+["Keuangan","Gaji Cepat Habis? Begini Cara Keluarga Mengatur Keuangan","Cara sederhana mencatat pengeluaran, memisahkan kebutuhan dari keinginan, dan menabung sejak awal bulan.","4 mnt","artikel-4.html","artikel-4.jpg"],
+["Parent Story","Perjuangan Orang Tua di Balik Kehidupan Keluarga","Refleksi tentang perjuangan ayah dan ibu yang sering baru disadari ketika anak beranjak dewasa.","3 mnt","artikel-9.html","artikel-9.jpg"],
+["Kesehatan", "Cut Sugar pada Anak: Seberapa Penting Batasi Gula Sejak Dini?", "Pembahasan tentang pentingnya membatasi konsumsi gula pada anak sejak dini.", "5 mnt", "artikel-1.html", "artikel-1.jpg"],
+["Parenting", "Ketika Waktu Menjadi Kemewahan: Perjuangan Orang Tua di Tengah Kesibukan", "Kisah seorang ibu pekerja yang belajar hadir untuk anak lewat perhatian-perhatian kecil.", "5 mnt", "artikel-2.html", "artikel-2.jpg"],
+["Kesehatan","Anak Terlalu Lama Bermain Gadget, Apa Dampaknya bagi Kesehatan?","Dampak waktu layar berlebihan menurut AAP dan WHO, serta cara membatasinya tanpa terus melarang.","5 mnt","artikel-6.html","artikel-6.jpg"],
+["Pendidikan","Anak Sulit Belajar di Rumah? Ini Cara Orang Tua Mendampinginya","Cara menyiapkan area belajar, menyusun jadwal, dan mendampingi anak dengan empati.","3 mnt","artikel-5.html","artikel-5.jpg"],
+["Keuangan","Dana Darurat Keluarga: Berapa yang Perlu Disiapkan Orang Tua?","Panduan OJK soal besaran dana darurat keluarga, ciri-cirinya, dan cara mulai menyiapkannya dari nominal kecil.","3 mnt","artikel-7.html","artikel-7.jpg"],
+["Parent Story","Konflik Keluarga Berujung Luka pada Balita di Bandung","Balita di Margaasih terluka akibat serpihan kaca saat ayahnya mengamuk; polisi masih mendalami motifnya.","3 mnt","artikel-3.html","artikel-3.jpg"],
+["Parent Story","Saat Orang Tua Menua, Kehadiran Anak Berarti","Refleksi tentang menjaga kedekatan dengan orang tua yang bertambah usia di tengah kesibukan anak.","4 mnt","artikel-10.html","artikel-10.jpg"],
+["Kesehatan","Cuaca Musim Hujan, Orang Tua Diminta Waspadai Penyakit Anak","Musim hujan meningkatkan risiko ISPA, diare, DBD, dan leptospirosis pada anak. Orang tua disarankan menjaga kebersihan dan segera memeriksakan anak bila kondisinya memburuk.","3 mnt","artikel-11.html","artikel-11.jpg"],
+["Kesehatan","Anak Sakit, Berobat Pakai BPJS? Ini Alur dari Puskesmas sampai Rawat Inap","Panduan orang tua soal prosedur berobat anak menggunakan BPJS, dari puskesmas hingga rumah sakit.","4 mnt","artikel-12.html","artikel-12.jpg"],
+["Pendidikan","KIP Kuliah Jadi Harapan Keluarga, Bantu Anak Melanjutkan Pendidikan ke Perguruan Tinggi","Cerita seorang mahasiswa penerima KIP Kuliah yang berjuang menempuh pendidikan tinggi dengan dukungan keluarga.","5 mnt","artikel-13.html","artikel-13.jpg"],
+["Parenting","Puasa 2027: Persiapan Keluarga dan Anak Menyambut Ramadan","Tips praktis bagi keluarga untuk mempersiapkan diri menyambut bulan Ramadan, termasuk membiasakan anak beribadah sejak dini.","4 mnt","artikel-14.html","artikel-14.jpg"],
+["Parent Story","Lari 5K Pertama Bersama Anak, dr. Tirta: Hari Kemenangan Terbesar","Pengalaman seorang ayah yang berlari bersama anaknya di Sleman Running, momen kebersamaan yang tak terlupakan.","5 mnt","artikel-15.html","artikel-15.jpg"],
+["Pendidikan","TKA 2026 di Kota Madiun Diikuti 4.617 Siswa, Sistem Terganggu","Pelaksanaan Tes Kompetensi Akademik (TKA) 2026 di Kota Madiun diikuti oleh 4.617 siswa, namun gangguan sistem menjadi kendala dalam prosesnya.","4 mnt","artikel-16.html","artikel-16.jpg"],
+["Keuangan","Tarif Listrik November 2026 Tetap, Begini Cara Mengatur Pengeluaran Rumah Tangga","PLN memastikan tarif listrik November 2026 tetap, keluarga perlu memperhatikan pengeluaran rumah tangga terkait konsumsi listrik.","3 mnt","artikel-17.html","artikel-17.jpg"],
+["Keuangan","Pajak Digital: Pahami Aturan dan Dampaknya terhadap Keuangan Keluarga","Penjelasan tentang pajak digital yang berlaku dalam transaksi sehari-hari, serta bagaimana hal ini memengaruhi keuangan keluarga.","4 mnt","artikel-18.html","artikel-18.jpg"],
+["Parenting","Benarkah Stimulasi 7 Sensori Bisa Cegah Speech Delay? Ini Kata Ahli","Penjelasan IDAI dan AAP soal stimulasi bicara anak, serta batas klaim terapi sensori integrasi.","4 mnt","artikel-19.html","artikel-19.jpg"],
+["Parenting","Babysitter Bukan Pengganti Orang Tua dalam Mengasuh dan Membesarkan Anak","Refleksi tentang peran babysitter dalam mengasuh anak, menekankan bahwa mereka bukan pengganti orang tua.","4 mnt","artikel-20.html","artikel-20.jpg"],
+["Parent Story","Perjuangan Ibu di Pekalongan Setelah Anaknya Diduga Dirundung","Kisah ibu di Pekalongan yang memperjuangkan keadilan setelah anaknya diduga menjadi korban perundungan di sekolah.","4 mnt","artikel-21.html","artikel-21.jpg"],
+["Kesehatan","Gizi Anak Dimulai dari Rumah, Orang Tua Punya Peran Penting","Kepala BGN mengingatkan orang tua agar gizi anak jadi prioritas, tanpa harus memakai bahan makanan mahal.","3 mnt","artikel-22.html","artikel-22.jpg"],
+["Keuangan","Paylater Makin Dilirik, Literasi Keuangan Jadi Kebutuhan","Data Google, aturan OJK, dan survei literasi 2026 yang perlu dipahami sebelum memakai paylater.","4 mnt","artikel-23.html","artikel-23.jpg"],
+["Parenting","Sibling Rivalry: Cara Mengatasi Persaingan Antar Saudara","Kenali penyebab kakak dan adik bertengkar, dan cara orang tua mendampingi tanpa membanding-bandingkan.","3 mnt","artikel-24.html","artikel-24.jpg"],
+["Pendidikan","Bocah 9 Tahun Bicara di COP31, Apa yang Bisa Dipelajari Orangtua?","Pidato Athar di COP31 dan cara orangtua mendengarkan suara anak serta membicarakan perubahan iklim di rumah.","4 mnt","artikel-25.html","artikel-25.jpg"]
+];
+
+var cur="Semua",tabs=document.getElementById("tabs"),grid=document.getElementById("grid");
+var qv="";
+document.getElementById("q").addEventListener("input",function(e){qv=e.target.value.toLowerCase().trim();render()});
+function render(){
+ tabs.innerHTML=["Semua"].concat(Object.keys(cats)).map(function(c){return '<button class="tab'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
+ grid.innerHTML=posts.filter(function(p){return (cur==="Semua"||p[0]===cur)&&(p[0]+" "+p[1]+" "+p[2]).toLowerCase().indexOf(qv)>-1}).map(function(p){
+  var c=cats[p[0]];return '<a class="post" href="'+(p[4]||'#terbaru')+'"><div class="thumb" style="background:'+(p[5]?'url('+p[5]+') center/cover':c[1])+'"></div><div class="pb"><span class="tag">'+p[0]+'</span><h3>'+p[1]+'</h3><p>'+p[2]+'</p><div class="meta">Tim ParentSpace · '+p[3]+' baca</div></div></a>'}).join("");
+}
+var _r=render;render=function(){_r();if(!grid.innerHTML){grid.innerHTML='<p class="empty">Artikel tidak ditemukan. Coba kata kunci lain.</p>'}};
+tabs.addEventListener("click",function(e){var c=e.target.getAttribute("data-c");if(c){cur=c;render()}});
+document.querySelectorAll("[data-f]").forEach(function(a){a.addEventListener("click",function(){var f=a.getAttribute("data-f");if(f!=="Parent Story"){cur=f;render()}})});
+document.getElementById("sub").addEventListener("click",function(){
+ var v=document.getElementById("em").value,o=document.getElementById("ok");
+ o.textContent=/^\S+@\S+\.\S+$/.test(v)?"Terima kasih! Sampai jumpa di surat Minggu 💌":"Mohon isi email yang valid.";
+});
+render();
+</script>
+<script src="fitur.js"></script>
+</body>
+</html>
